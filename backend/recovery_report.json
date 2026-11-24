@@ -1,0 +1,114 @@
+{
+  "source": "simulated",
+  "windows": 864,
+  "days": 18,
+  "seed": 48127,
+  "model_sha256": "f36c71d3501627e03e2f2e9c74b7124a041ae372a618d4723f93c75e6108760d",
+  "policy_sha256": "1d9046290dd2367519f01219566e8625c6d8214e9d8fe73e304eff475d627036",
+  "baseline_path_availability": 0.9089506172839507,
+  "models": [
+    {
+      "name": "A",
+      "executions": 41,
+      "restored_paths": 246,
+      "lost_paths": 0,
+      "resolved_windows": 41,
+      "impaired_windows": 132,
+      "action_cost_units": 41,
+      "changes_on_intact_graph": 0,
+      "path_availability": 0.9405864197530864,
+      "critical_availability": 0.9162808641975304,
+      "weighted_availability": 0.9218898385565057,
+      "actions": {
+        "defer": 823,
+        "backup_path": 41,
+        "restore_primary": 0,
+        "restart_server": 0,
+        "reconnect_client": 0
+      }
+    },
+    {
+      "name": "B",
+      "executions": 35,
+      "restored_paths": 210,
+      "lost_paths": 0,
+      "resolved_windows": 35,
+      "impaired_windows": 132,
+      "action_cost_units": 35,
+      "changes_on_intact_graph": 0,
+      "path_availability": 0.9359567901234568,
+      "critical_availability": 0.909336419753086,
+      "weighted_availability": 0.9154795821462495,
+      "actions": {
+        "defer": 829,
+        "backup_path": 35,
+        "restore_primary": 0,
+        "restart_server": 0,
+        "reconnect_client": 0
+      }
+    },
+    {
+      "name": "C",
+      "executions": 132,
+      "restored_paths": 708,
+      "lost_paths": 0,
+      "resolved_windows": 132,
+      "impaired_windows": 132,
+      "action_cost_units": 232,
+      "changes_on_intact_graph": 0,
+      "path_availability": 1.0,
+      "critical_availability": 1.0,
+      "weighted_availability": 1.0,
+      "actions": {
+        "defer": 732,
+        "backup_path": 68,
+        "restore_primary": 0,
+        "restart_server": 36,
+        "reconnect_client": 28
+      }
+    },
+    {
+      "name": "same_menu_order",
+      "executions": 132,
+      "restored_paths": 708,
+      "lost_paths": 0,
+      "resolved_windows": 132,
+      "impaired_windows": 132,
+      "action_cost_units": 368,
+      "changes_on_intact_graph": 0,
+      "path_availability": 1.0,
+      "critical_availability": 1.0,
+      "weighted_availability": 1.0,
+      "actions": {
+        "defer": 732,
+        "backup_path": 0,
+        "restore_primary": 68,
+        "restart_server": 36,
+        "reconnect_client": 28
+      }
+    }
+  ],
+  "root_cause_top1": {
+    "primary": {
+      "correct": 68,
+      "windows": 68
+    },
+    "server": {
+      "correct": 36,
+      "windows": 36
+    },
+    "student": {
+      "correct": 28,
+      "windows": 28
+    }
+  },
+  "protocol": [
+    "All four policies receive the same held-out observations and an independently reset graph for every window.",
+    "A and B gate the legacy backup-path proposal on the corresponding network-fault classification. A feasible graph trial is required.",
+    "C compares the allowlisted graph interventions plus deferral. A same-menu control picks the first feasible intervention in fixed order.",
+    "Offline strategy comparisons assume approval. No user decisions or production response times were simulated.",
+    "Weighted availability averages criticality-weighted client/service connectivity. Critical availability averages paths to critical services only.",
+    "Root-cause top-1 counts use windows with exactly one injected offline component. The ranker sees simulator flags, so this measures diagnostic consistency.",
+    "Each episode contributes correlated windows. The fixed topology and broader action menu limit generalization. Loss-only and application-level faults cannot be repaired by this graph."
+  ]
+}

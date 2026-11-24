@@ -1,0 +1,28 @@
+# SENTRAVYON security audit
+
+Reviewed on 22 November 2026 for the single-administrator Windows laptop edition. The release launcher binds to 127.0.0.1. The review covered the local HTTP service, all 43 documented API operations, the compiled dashboard, session storage, administrative decision routes, request validation, and the bundled runtime. Regression tests used fresh SQLite files.
+
+## Findings and changes
+
+| Finding | Effect in the previous implementation | Verified correction |
+| --- | --- | --- |
+| Remote scripts in the API documentation | FastAPI's default documentation pages referred to JavaScript hosted on a CDN. Loading the documentation required an external service that could supply code running in the administrator's application origin. | Both documentation URLs now serve a local HTML method and path reference. The full API schema remains available at `/openapi.json`. The dashboard and reference pages return a Content Security Policy restricting scripts and connections to the application's own origin. |
+| Unbounded JSON request bodies | Field limits applied after the framework read and decoded the request. An oversized request could consume memory before the application rejected it. | The HTTP layer caps request bodies for API writes at 128 KiB. It checks the declared length and also counts bytes as the framework receives them. Both fixed-length and streamed over-limit requests returned 413. |
+| Submitted names in validation errors | Error paths could repeat arbitrary extra property names or dictionary keys supplied in a private submission. | Validation responses identify the relevant declared field and suppress private dictionary keys and extra property names. Two regression cases confirmed that the response omitted marker keys and values. |
+| Database identifiers outside SQLite's range | A numerically valid JSON, path, or query integer could exceed the signed 64-bit range accepted by SQLite and cause an internal error. | The incident, trial, recovery, flow-label, certificate-request and job routes now enforce supported positive identifiers. Tests checked HTTP 422 for oversized IDs in all three input locations. |
+| Incomplete handling of browser origin signals | The API checked an explicit Origin header on writes but did not examine browser Fetch Metadata when Origin was absent. | API writes reject cross-origin Origin values, including opaque origins, plus browser-declared cross-site or same-site requests from other origins. Legitimate same-origin browser requests and first-party command-line clients work. Host validation runs before origin processing. |
+
+## Verification
+
+- Ran `python -m pytest -q -p no:cacheprovider tests/test_http_security.py tests/test_api.py` in the project test environment. **15 tests passed**, including seven new security regressions. The test client emitted one upstream deprecation warning.
+- Enumerated every operation in the application's OpenAPI schema. **39 of 39 private operations** returned 401 to an anonymous client, including the latest research job, reports, telemetry, receipt synchronization and recovery actions. The four bootstrap/session operations are status, initial setup, login and logout. The schema and the offline reference contain public interface descriptions.
+- Tested first-administrator setup, password validation, same-origin mutations, rejection of other origins/hosts, private-response cache headers, expiration, token revocation after logout, token rotation on new login, and lockout after ten failed attempts. The database stores salted PBKDF2-HMAC-SHA256 password verifiers (600,000 rounds) and SHA-256 session token digests. The local browser cookie is HttpOnly and SameSite=Strict with a 12-hour lifetime.
+- Reviewed database access and process invocation. Application queries bind user values as parameters. The interpolated inventory table names come from a fixed internal list and the schema version comes from the migration counter. Simulation actions select named graph operations. The launcher starts its Python subprocesses with argument lists. Candidate ML artifacts contain JSON data.
+- Recomputed SHA-256 for **14 of 14 Windows runtime wheels** against `vendor/windows-lock.txt`. The Windows launcher installs using the shipped files, `--no-index` and `--require-hashes`. The [OSV batch advisory service](https://google.github.io/osv.dev/post-v1-querybatch/) returned no listed vulnerabilities for the 14 exact Python versions on the review date.
+- Ran npm audit on the locked frontend packages twice, first for runtime dependencies and then including development dependencies. Both checks returned zero advisory findings on the review date. These checks sent public dependency names and versions to advisory services.
+
+## Deployment scope
+
+The supported deployment is one Windows account running the application on a trusted laptop. The first local client to complete setup creates the sole administrator. Anyone with write access to the project or database can modify local files. The database and operator backups use the host operating system's file permissions. The application supplies no separate database encryption or multi-user isolation.
+
+The loopback HTTP launcher leaves the cookie Secure attribute off so local sign-in works. An HTTPS deployment requires its own infrastructure review, a trusted proxy configuration, and `NETSAVIOUR_SECURE_COOKIE=1`. Public hosting, network-wide intrusion testing, browser extensions, endpoint compromise, and independently collected production telemetry were outside this audit. Advisory results describe the versions and date checked.

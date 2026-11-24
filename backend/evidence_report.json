@@ -1,0 +1,65 @@
+{
+  "E": {
+    "source": "synthetic missing-receipt protocol",
+    "seeds": [
+      11,
+      17,
+      23,
+      31,
+      43,
+      59,
+      67,
+      79
+    ],
+    "intended_attempts": 256,
+    "invisible_to_both": 32,
+    "server_only_visible": 144,
+    "reconciled_visible": 224,
+    "categories": {
+      "matched": 96,
+      "client_only": 64,
+      "server_only": 48,
+      "incomplete": 16
+    },
+    "intent_debt": 302,
+    "elapsed_ms": 60.224
+  },
+  "F": {
+    "source": "synthetic campus scenarios and explicitly planted sensitivity controls",
+    "seeds": [
+      11,
+      17,
+      23
+    ],
+    "scenarios": [
+      "normal",
+      "exam_load",
+      "suspicious",
+      "exam_suspicious",
+      "link_failure",
+      "server_down",
+      "device_offline",
+      "congestion",
+      "ambiguous"
+    ],
+    "clean_contract_outcomes": {
+      "consistent": 81
+    },
+    "controlled_defects": {
+      "probability": {
+        "identical_input_flagged": 0,
+        "cases": 27,
+        "semantic_audit_flagged": 27,
+        "one_alias_witnesses": 27
+      },
+      "recommended_action": {
+        "identical_input_flagged": 0,
+        "cases": 27,
+        "semantic_audit_flagged": 27,
+        "one_alias_witnesses": 27
+      }
+    },
+    "elapsed_ms": 10004.041,
+    "scope": "Planted discrepancies evaluate test sensitivity. They are not failures in the shipped model."
+  }
+}
