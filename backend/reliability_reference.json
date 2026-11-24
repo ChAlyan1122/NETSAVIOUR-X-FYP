@@ -1,0 +1,218 @@
+{
+  "version": "campus-robust-distance-1",
+  "training_source": "synthetic campus days 0\u201341",
+  "n_training": 604,
+  "median": [
+    4.983600757534335,
+    0.08567089160839161,
+    2.8903717578961645,
+    6.85718277704685
+  ],
+  "iqr": [
+    0.8882592868781956,
+    0.07154045270617572,
+    1.029619417181158,
+    0.554630609203909
+  ],
+  "cuts": [
+    [
+      4.2626798770413155,
+      4.703203926259457,
+      5.145166187053862,
+      5.389984555073861
+    ],
+    [
+      0.07894736842105263,
+      0.12915129151291513,
+      0.19096209912536444,
+      0.3190789473684211
+    ],
+    [
+      2.4849066497880004,
+      3.044522437723423,
+      3.4339872044851463,
+      3.988984046564275
+    ],
+    [
+      6.180616887554831,
+      6.499516327324576,
+      6.775034985898857,
+      7.079091719717337
+    ]
+  ],
+  "frequencies": [
+    [
+      0.1989100817438692,
+      0.20089175130047066,
+      0.19990091652216993,
+      0.19940549913301958,
+      0.20089175130047066
+    ],
+    [
+      0.19990091652216993,
+      0.19990091652216993,
+      0.19990091652216993,
+      0.19990091652216993,
+      0.20039633391132028
+    ],
+    [
+      0.1855338122368095,
+      0.19593757740896706,
+      0.20733217735942533,
+      0.21624969036413177,
+      0.19494674263066633
+    ],
+    [
+      0.19990091652216993,
+      0.19990091652216993,
+      0.19990091652216993,
+      0.20039633391132028,
+      0.19990091652216993
+    ]
+  ],
+  "threshold": 3.099178475706861,
+  "test": {
+    "windows": 864,
+    "reference_like_windows": 268,
+    "flagged_reference_like": 1,
+    "flagged_total": 191,
+    "definition": "Unusual distance relative to ordinary or scheduled training flows."
+  },
+  "security_reference": {
+    "recall": 0.8819,
+    "precision": 0.9373,
+    "f1": 0.9088,
+    "false_positive_rate": 0.0295,
+    "brier": 0.03956,
+    "confusion_matrix": [
+      [
+        559,
+        17
+      ],
+      [
+        34,
+        254
+      ]
+    ],
+    "mean_score": 0.3347,
+    "observed_prevalence": 0.3333
+  },
+  "security_model_sha256": "f36c71d3501627e03e2f2e9c74b7124a041ae372a618d4723f93c75e6108760d",
+  "security_reference_n": 864,
+  "edgemind": {
+    "seed": 48200,
+    "rounds": 8,
+    "local_epochs": 3,
+    "held_out_windows": 864,
+    "federated": {
+      "recall": 0.8785,
+      "precision": 0.9476,
+      "f1": 0.9117,
+      "false_positive_rate": 0.0243,
+      "brier": 0.05235,
+      "confusion_matrix": [
+        [
+          562,
+          14
+        ],
+        [
+          35,
+          253
+        ]
+      ],
+      "mean_score": 0.3563,
+      "observed_prevalence": 0.3333
+    },
+    "pooled_control": {
+      "recall": 0.8819,
+      "precision": 0.9407,
+      "f1": 0.9104,
+      "false_positive_rate": 0.0278,
+      "brier": 0.05143,
+      "confusion_matrix": [
+        [
+          560,
+          16
+        ],
+        [
+          34,
+          254
+        ]
+      ],
+      "mean_score": 0.3586,
+      "observed_prevalence": 0.3333
+    },
+    "sites": [
+      {
+        "windows": 898,
+        "positive_fraction": 0.07683741648106904,
+        "local_only": {
+          "recall": 0.5417,
+          "precision": 1.0,
+          "f1": 0.7027,
+          "false_positive_rate": 0.0,
+          "brier": 0.10432,
+          "confusion_matrix": [
+            [
+              576,
+              0
+            ],
+            [
+              132,
+              156
+            ]
+          ],
+          "mean_score": 0.2145,
+          "observed_prevalence": 0.3333
+        }
+      },
+      {
+        "windows": 601,
+        "positive_fraction": 0.3410981697171381,
+        "local_only": {
+          "recall": 0.8924,
+          "precision": 0.9345,
+          "f1": 0.913,
+          "false_positive_rate": 0.0312,
+          "brier": 0.05204,
+          "confusion_matrix": [
+            [
+              558,
+              18
+            ],
+            [
+              31,
+              257
+            ]
+          ],
+          "mean_score": 0.3676,
+          "observed_prevalence": 0.3333
+        }
+      },
+      {
+        "windows": 517,
+        "positive_fraction": 0.769825918762089,
+        "local_only": {
+          "recall": 0.9896,
+          "precision": 0.702,
+          "f1": 0.8213,
+          "false_positive_rate": 0.2101,
+          "brier": 0.11057,
+          "confusion_matrix": [
+            [
+              455,
+              121
+            ],
+            [
+              3,
+              285
+            ]
+          ],
+          "mean_score": 0.531,
+          "observed_prevalence": 0.3333
+        }
+      }
+    ],
+    "scope": "Simulated non-IID organizations in one process. No differential privacy or secure aggregation."
+  }
+}

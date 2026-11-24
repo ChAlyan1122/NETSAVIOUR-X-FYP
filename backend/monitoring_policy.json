@@ -1,0 +1,11 @@
+{
+  "version": "campus-monitor-1",
+  "fresh_seconds": 300,
+  "minimum_windows": 30,
+  "psi_review": 0.25,
+  "brier_increase_review": 0.05,
+  "trust_history_windows": 8,
+  "trust_current_offline_penalty": 55,
+  "trust_recent_offline_penalty": 40,
+  "trust_review_below": 70
+}

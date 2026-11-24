@@ -1,0 +1,24 @@
+{
+  "version": "campus-assurance-1",
+  "prior_vote": 1,
+  "cost_lambda": 0.08,
+  "max_experiments": 5,
+  "experiment_costs": {
+    "application_reach": 2,
+    "primary_state": 1,
+    "host_state": 1,
+    "student_state": 1,
+    "all_client_paths": 3
+  },
+  "maximum_followup_actions": 1,
+  "maximum_followup_cost": 2,
+  "secondary_failures": [
+    ["links", "backup", 1],
+    ["links", "primary", 1],
+    ["links", "uplink", 1],
+    ["devices", "server", 1],
+    ["devices", "student", 1],
+    ["links", "wan", 1],
+    ["devices", "access", 1]
+  ]
+}

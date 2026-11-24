@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "pair_gain_multiplier": 100,
+  "regression_penalty_per_path": 15,
+  "prior_outcome_adjustment_cap": 1,
+  "actions": {
+    "defer": {"label": "Defer infrastructure change", "cost": 0, "risk_cost": 0},
+    "backup_path": {"label": "Enable standby application path", "cost": 1, "risk_cost": 1},
+    "restore_primary": {"label": "Restore the primary application link", "cost": 3, "risk_cost": 2},
+    "restart_server": {"label": "Bring the simulated application host online", "cost": 3, "risk_cost": 3},
+    "reconnect_client": {"label": "Reconnect the student lab and its access link", "cost": 2, "risk_cost": 1}
+  }
+}

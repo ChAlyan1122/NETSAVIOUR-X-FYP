@@ -1,0 +1,3 @@
+{"ts":110.2,"uid":"example1","id.resp_h":"192.0.2.10","proto":"tcp","conn_state":"SF","orig_bytes":120,"resp_bytes":480}
+{"ts":112.7,"uid":"example2","id.resp_h":"192.0.2.11","proto":"tcp","conn_state":"REJ","orig_bytes":0,"resp_bytes":0}
+{"ts":126.0,"uid":"example3","id.resp_h":"192.0.2.10","proto":"tcp","conn_state":"SF","orig_bytes":65}

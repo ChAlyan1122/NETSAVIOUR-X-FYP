@@ -1,0 +1,13 @@
+{
+  "version": "campus-impact-v1",
+  "criticality": {"critical": 8, "high": 4, "medium": 2, "low": 1},
+  "severity": {"critical": 30, "warning": 15, "unknown": 8, "normal": 0},
+  "unreachable_pair_multiplier": 32,
+  "degraded_service_points": 12,
+  "at_risk_service_points": 12,
+  "matching_event_points": 8,
+  "forecast_warning_points": 12,
+  "repeat_points": 5,
+  "correlation_gap_seconds": 90,
+  "levels": {"critical": 62, "high": 38, "medium": 18, "low": 0}
+}

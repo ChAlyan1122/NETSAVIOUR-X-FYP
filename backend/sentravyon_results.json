@@ -1,0 +1,774 @@
+{
+  "version": "sentravyon-study-1",
+  "source": "Controlled campus simulation",
+  "mode": "full",
+  "measured_at": "2026-11-23T05:00:21.309005Z",
+  "python": "3.12.10",
+  "host_class": "AMD64",
+  "os": "Windows-11-10.0.26300-SP0",
+  "metadata": {
+    "graph": {
+      "version": "campus-assurance-1",
+      "source": "synthetic campus-day generator",
+      "seed": 48127,
+      "test_days": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "sampling": "First window of every held-out episode.",
+      "strata": {
+        "none": 183,
+        "server": 9,
+        "primary": 17,
+        "student": 7
+      },
+      "model_sha256": "f36c71d3501627e03e2f2e9c74b7124a041ae372a618d4723f93c75e6108760d",
+      "minimum_survivability": 0.65,
+      "elapsed_ms": 2473.5001,
+      "python": "3.12.10",
+      "machine": "AMD64",
+      "platform": "Windows"
+    },
+    "evidence": {},
+    "security_model": "f36c71d3501627e03e2f2e9c74b7124a041ae372a618d4723f93c75e6108760d",
+    "forecast_model": "d66bf7474255438193555ea88baf39286afa9e158696be95e80bfe63e59511bb"
+  },
+  "input_fingerprint": "a1958918c1d3a4ead44a528bf3f85748d688414e66e5556a5e7350ff79248996",
+  "studies": [
+    {
+      "id": "A",
+      "title": "Rule monitoring and model warnings",
+      "design": "Frozen day-group security comparison and independent future-outage test runs.",
+      "metrics": {
+        "security": [
+          {
+            "name": "A",
+            "description": "Static security, load and health thresholds",
+            "accuracy": 0.9016203703703703,
+            "precision": 0.981042654028436,
+            "recall": 0.71875,
+            "f1": 0.8296593186372746,
+            "false_positive_rate": 0.006944444444444444,
+            "confusion_matrix": [
+              [
+                572,
+                4
+              ],
+              [
+                81,
+                207
+              ]
+            ],
+            "incident_accuracy": 0.7210648148148148,
+            "unnecessary_alert_rate": 0.5373134328358209,
+            "quiet_windows": 268,
+            "unnecessary_alerts": 144,
+            "median_inference_ms": 0.016,
+            "unplanned_load_identification_rate": 1.0,
+            "unplanned_windows": 20,
+            "median_detection_seconds": 10.0,
+            "detected_episodes": 58,
+            "positive_episodes": 72,
+            "missed_episodes": 14,
+            "abstentions": 0
+          },
+          {
+            "name": "B",
+            "description": "Flow classifier plus health and load thresholds",
+            "accuracy": 0.9409722222222222,
+            "precision": 0.9372693726937269,
+            "recall": 0.8819444444444444,
+            "f1": 0.9087656529516994,
+            "false_positive_rate": 0.029513888888888888,
+            "confusion_matrix": [
+              [
+                559,
+                17
+              ],
+              [
+                34,
+                254
+              ]
+            ],
+            "incident_accuracy": 0.7662037037037037,
+            "unnecessary_alert_rate": 0.5373134328358209,
+            "quiet_windows": 268,
+            "unnecessary_alerts": 144,
+            "median_inference_ms": 0.035449999999999995,
+            "unplanned_load_identification_rate": 0.95,
+            "unplanned_windows": 20,
+            "median_detection_seconds": 10,
+            "detected_episodes": 69,
+            "positive_episodes": 72,
+            "missed_episodes": 3,
+            "abstentions": 0
+          },
+          {
+            "name": "C",
+            "description": "Same flow classifier and health logic with event context",
+            "accuracy": 0.9409722222222222,
+            "precision": 0.9372693726937269,
+            "recall": 0.8819444444444444,
+            "f1": 0.9087656529516994,
+            "false_positive_rate": 0.029513888888888888,
+            "confusion_matrix": [
+              [
+                559,
+                17
+              ],
+              [
+                34,
+                254
+              ]
+            ],
+            "incident_accuracy": 0.8819444444444444,
+            "unnecessary_alert_rate": 0.14925373134328357,
+            "quiet_windows": 268,
+            "unnecessary_alerts": 40,
+            "median_inference_ms": 0.034,
+            "unplanned_load_identification_rate": 0.75,
+            "unplanned_windows": 20,
+            "median_detection_seconds": 10,
+            "detected_episodes": 69,
+            "positive_episodes": 72,
+            "missed_episodes": 3,
+            "abstentions": 0
+          }
+        ],
+        "forecast": [
+          {
+            "horizon_seconds": 30,
+            "model_name": "Random forest, 24 trees, depth 4",
+            "warning_threshold": 0.05,
+            "threshold_rule": "Maximum F1 on independent threshold runs; first/smallest tie wins.",
+            "candidate_scores": [
+              {
+                "name": "Standardized logistic regression",
+                "selection_average_precision": 0.17663513110431947
+              },
+              {
+                "name": "Random forest, 24 trees, depth 4",
+                "selection_average_precision": 0.19961461598819114
+              }
+            ],
+            "split_counts": {
+              "train": {
+                "windows": 5364,
+                "positive": 117
+              },
+              "select": {
+                "windows": 1317,
+                "positive": 36
+              },
+              "calibrate": {
+                "windows": 1533,
+                "positive": 30
+              },
+              "threshold": {
+                "windows": 1282,
+                "positive": 42
+              },
+              "test": {
+                "windows": 2255,
+                "positive": 69
+              }
+            },
+            "test": {
+              "windows": 2255,
+              "positive_windows": 69,
+              "positive_rate": 0.030598669623059866,
+              "precision": 0.24873096446700507,
+              "recall": 0.7101449275362319,
+              "f1": 0.3684210526315789,
+              "false_positive_rate": 0.0677035681610247,
+              "roc_auc": 0.8333034992110532,
+              "average_precision": 0.2090584327660402,
+              "brier_score": 0.025744849534926437,
+              "confusion_matrix": [
+                [
+                  2038,
+                  148
+                ],
+                [
+                  20,
+                  49
+                ]
+              ],
+              "failure_episodes": 23,
+              "warned_episodes": 17,
+              "missed_episodes": 6,
+              "median_lead_seconds": 30.0,
+              "calibration_bins": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.2,
+                  "windows": 2119,
+                  "mean_score": 0.00467532899384025,
+                  "observed_rate": 0.016989145823501653
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.4,
+                  "windows": 136,
+                  "mean_score": 0.2518042265851567,
+                  "observed_rate": 0.2426470588235294
+                }
+              ],
+              "eligible_windows": 2255,
+              "abstentions": 0,
+              "raw_brier": 0.08570816134903488,
+              "train_prevalence_brier": 0.029739595188127497
+            },
+            "rule_baseline": {
+              "windows": 2255,
+              "positive_windows": 69,
+              "positive_rate": 0.030598669623059866,
+              "precision": 0.1423728813559322,
+              "recall": 0.6086956521739131,
+              "f1": 0.23076923076923078,
+              "false_positive_rate": 0.11573650503202196,
+              "roc_auc": 0.7464795735709456,
+              "average_precision": 0.09863514633002565,
+              "brier_score": 0.12416851441241686,
+              "confusion_matrix": [
+                [
+                  1933,
+                  253
+                ],
+                [
+                  27,
+                  42
+                ]
+              ],
+              "failure_episodes": 23,
+              "warned_episodes": 17,
+              "missed_episodes": 6,
+              "median_lead_seconds": 30.0,
+              "calibration_bins": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.2,
+                  "windows": 1960,
+                  "mean_score": 0.0,
+                  "observed_rate": 0.013775510204081633
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 1.0,
+                  "windows": 295,
+                  "mean_score": 1.0,
+                  "observed_rate": 0.1423728813559322
+                }
+              ]
+            }
+          },
+          {
+            "horizon_seconds": 60,
+            "model_name": "Random forest, 24 trees, depth 4",
+            "warning_threshold": 0.1,
+            "threshold_rule": "Maximum F1 on independent threshold runs; first/smallest tie wins.",
+            "candidate_scores": [
+              {
+                "name": "Standardized logistic regression",
+                "selection_average_precision": 0.25242171560703924
+              },
+              {
+                "name": "Random forest, 24 trees, depth 4",
+                "selection_average_precision": 0.3093449553657296
+              }
+            ],
+            "split_counts": {
+              "train": {
+                "windows": 5061,
+                "positive": 234
+              },
+              "select": {
+                "windows": 1248,
+                "positive": 72
+              },
+              "calibrate": {
+                "windows": 1443,
+                "positive": 60
+              },
+              "threshold": {
+                "windows": 1219,
+                "positive": 84
+              },
+              "test": {
+                "windows": 2144,
+                "positive": 138
+              }
+            },
+            "test": {
+              "windows": 2144,
+              "positive_windows": 138,
+              "positive_rate": 0.06436567164179105,
+              "precision": 0.3651452282157676,
+              "recall": 0.6376811594202898,
+              "f1": 0.46437994722955145,
+              "false_positive_rate": 0.07627118644067797,
+              "roc_auc": 0.8061720635195861,
+              "average_precision": 0.3032983168297941,
+              "brier_score": 0.04951524613520895,
+              "confusion_matrix": [
+                [
+                  1853,
+                  153
+                ],
+                [
+                  50,
+                  88
+                ]
+              ],
+              "failure_episodes": 23,
+              "warned_episodes": 17,
+              "missed_episodes": 6,
+              "median_lead_seconds": 60.0,
+              "calibration_bins": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.2,
+                  "windows": 1941,
+                  "mean_score": 0.012216833743717747,
+                  "observed_rate": 0.03194229778464709
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.4,
+                  "windows": 203,
+                  "mean_score": 0.32760084618676605,
+                  "observed_rate": 0.37438423645320196
+                }
+              ],
+              "eligible_windows": 2144,
+              "abstentions": 0,
+              "raw_brier": 0.11913764675974181,
+              "train_prevalence_brier": 0.0605514197868645
+            },
+            "rule_baseline": {
+              "windows": 2144,
+              "positive_windows": 138,
+              "positive_rate": 0.06436567164179105,
+              "precision": 0.20921985815602837,
+              "recall": 0.427536231884058,
+              "f1": 0.28095238095238095,
+              "false_positive_rate": 0.11116650049850449,
+              "roc_auc": 0.6581848656927768,
+              "average_precision": 0.1262960847167186,
+              "brier_score": 0.14085820895522388,
+              "confusion_matrix": [
+                [
+                  1783,
+                  223
+                ],
+                [
+                  79,
+                  59
+                ]
+              ],
+              "failure_episodes": 23,
+              "warned_episodes": 17,
+              "missed_episodes": 6,
+              "median_lead_seconds": 40.0,
+              "calibration_bins": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.2,
+                  "windows": 1862,
+                  "mean_score": 0.0,
+                  "observed_rate": 0.04242749731471536
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 1.0,
+                  "windows": 282,
+                  "mean_score": 1.0,
+                  "observed_rate": 0.20921985815602837
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "limitations": "Security and upcoming outage are different targets. Synthetic evaluation only."
+    },
+    {
+      "id": "B",
+      "title": "Contradiction testing",
+      "design": "Independent graph measurements can correct an incorrect first structural diagnosis.",
+      "metrics": {
+        "hypothesis": "Independent graph measurements can correct an incorrect first structural diagnosis.",
+        "conditions": {
+          "clean": {
+            "baseline": {
+              "trials": 33,
+              "top1": 33,
+              "top2": 33,
+              "reciprocal_rank_sum": 33.0,
+              "mrr": 1.0
+            },
+            "challenge": {
+              "elapsed_ms": 59.6959,
+              "trials": 33,
+              "top1": 33,
+              "top2": 33,
+              "reciprocal_rank_sum": 33.0,
+              "mrr": 1.0
+            }
+          },
+          "incorrect_first_hypothesis": {
+            "baseline": {
+              "trials": 33,
+              "top1": 0,
+              "top2": 33,
+              "reciprocal_rank_sum": 16.5,
+              "mrr": 0.5
+            },
+            "challenge": {
+              "elapsed_ms": 58.66339999999998,
+              "trials": 33,
+              "top1": 33,
+              "top2": 33,
+              "reciprocal_rank_sum": 33.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        "conflicting_sensor": {
+          "trials": 33,
+          "contradiction_detected": 33,
+          "change_withheld": 33
+        }
+      },
+      "limitations": "Controlled graph, visible component flags and defined follow-up budget. Repeated episodes are synthetic."
+    },
+    {
+      "id": "C",
+      "title": "Adaptive experiment selection",
+      "design": "Adaptive selection reduces the number or cost of experiments at comparable identification.",
+      "metrics": {
+        "hypothesis": "Adaptive selection reduces the number or cost of experiments at comparable identification.",
+        "methods": {
+          "adaptive": {
+            "elapsed_ms": 384.69120000000015,
+            "trials": 216,
+            "identified": 216,
+            "tests": 242,
+            "cost_units": 458
+          },
+          "fixed": {
+            "elapsed_ms": 378.11849999999976,
+            "trials": 216,
+            "identified": 216,
+            "tests": 242,
+            "cost_units": 458
+          },
+          "random": {
+            "elapsed_ms": 386.31770000000006,
+            "trials": 216,
+            "identified": 215,
+            "tests": 429,
+            "cost_units": 698
+          },
+          "exhaustive": {
+            "elapsed_ms": 424.1239000000001,
+            "trials": 216,
+            "identified": 216,
+            "tests": 1080,
+            "cost_units": 1728
+          }
+        },
+        "budget": 3,
+        "exhaustive_reference_budget": 5
+      },
+      "limitations": "Controlled graph, visible component flags and defined follow-up budget. Repeated episodes are synthetic."
+    },
+    {
+      "id": "D",
+      "title": "Second-failure survivability",
+      "design": "A survivability constraint changes recovery choice and can improve paired second-failure results.",
+      "metrics": {
+        "hypothesis": "A survivability constraint changes recovery choice and can improve paired second-failure results.",
+        "methods": {
+          "immediate": {
+            "trials": 33,
+            "deferrals": 0,
+            "immediate_repairs": 33,
+            "action_cost": 58,
+            "critical_after_initial_sum": 33.0,
+            "second_scenarios": 198,
+            "two_stage_successes": 124,
+            "second_stage_critical_sum": 124.0
+          },
+          "second_failure": {
+            "trials": 33,
+            "deferrals": 0,
+            "immediate_repairs": 33,
+            "action_cost": 92,
+            "critical_after_initial_sum": 33.0,
+            "second_scenarios": 198,
+            "two_stage_successes": 141,
+            "second_stage_critical_sum": 141.0
+          },
+          "escrow": {
+            "trials": 33,
+            "deferrals": 0,
+            "immediate_repairs": 33,
+            "action_cost": 92,
+            "critical_after_initial_sum": 33.0,
+            "second_scenarios": 198,
+            "two_stage_successes": 141,
+            "second_stage_critical_sum": 141.0
+          }
+        },
+        "scope": "Single structural fault episodes with the same second failures across policies."
+      },
+      "limitations": "Controlled graph, visible component flags and defined follow-up budget. Repeated episodes are synthetic."
+    },
+    {
+      "id": "E",
+      "title": "Client and server receipt reconciliation",
+      "design": "Reproducible local evidence experiment with controlled conditions.",
+      "metrics": {
+        "source": "synthetic missing-receipt protocol",
+        "seeds": [
+          11,
+          17,
+          23,
+          31,
+          43,
+          59,
+          67,
+          79
+        ],
+        "intended_attempts": 256,
+        "invisible_to_both": 32,
+        "server_only_visible": 144,
+        "reconciled_visible": 224,
+        "categories": {
+          "matched": 96,
+          "client_only": 64,
+          "server_only": 48,
+          "incomplete": 16
+        },
+        "intent_debt": 302,
+        "elapsed_ms": 31.903
+      },
+      "limitations": "Receipt absence and deliberate test mutants are laboratory observations."
+    },
+    {
+      "id": "F",
+      "title": "Semantic mirror consistency",
+      "design": "Reproducible local evidence experiment with controlled conditions.",
+      "metrics": {
+        "source": "synthetic campus scenarios and explicitly planted sensitivity controls",
+        "seeds": [
+          11,
+          17,
+          23
+        ],
+        "scenarios": [
+          "normal",
+          "exam_load",
+          "suspicious",
+          "exam_suspicious",
+          "link_failure",
+          "server_down",
+          "device_offline",
+          "congestion",
+          "ambiguous"
+        ],
+        "clean_contract_outcomes": {
+          "consistent": 81
+        },
+        "controlled_defects": {
+          "probability": {
+            "identical_input_flagged": 0,
+            "cases": 27,
+            "semantic_audit_flagged": 27,
+            "one_alias_witnesses": 27
+          },
+          "recommended_action": {
+            "identical_input_flagged": 0,
+            "cases": 27,
+            "semantic_audit_flagged": 27,
+            "one_alias_witnesses": 27
+          }
+        },
+        "elapsed_ms": 2274.124,
+        "scope": "Planted discrepancies evaluate test sensitivity. They are not failures in the shipped model."
+      },
+      "limitations": "Receipt absence and deliberate test mutants are laboratory observations."
+    },
+    {
+      "id": "G",
+      "title": "End-to-end decision assurance",
+      "design": "Paired legacy and assured decisions with or without a newer observation before approval.",
+      "metrics": {
+        "methods": [
+          {
+            "method": "NETSAVIOUR X v2 immediate comparison",
+            "attempts": 32,
+            "fresh_structural": 12,
+            "fresh_repaired": 12,
+            "superseded": 16,
+            "executed_on_superseded_evidence": 12,
+            "healthy_changes": 0,
+            "deferred_or_blocked": 8,
+            "elapsed_ms": 832.36
+          },
+          {
+            "method": "SVRDP",
+            "attempts": 32,
+            "fresh_structural": 12,
+            "fresh_repaired": 12,
+            "superseded": 16,
+            "executed_on_superseded_evidence": 0,
+            "healthy_changes": 0,
+            "deferred_or_blocked": 20,
+            "elapsed_ms": 1736.07
+          }
+        ]
+      },
+      "limitations": "A blocked stale trial and an independently verified fresh repair are counted separately."
+    },
+    {
+      "id": "EdgeMind",
+      "title": "Three-client federated research demo",
+      "design": "Eight parameter-averaging rounds across three non-identically distributed simulated cohorts.",
+      "metrics": {
+        "seed": 48200,
+        "rounds": 8,
+        "local_epochs": 3,
+        "held_out_windows": 864,
+        "federated": {
+          "recall": 0.8785,
+          "precision": 0.9476,
+          "f1": 0.9117,
+          "false_positive_rate": 0.0243,
+          "brier": 0.05235,
+          "confusion_matrix": [
+            [
+              562,
+              14
+            ],
+            [
+              35,
+              253
+            ]
+          ],
+          "mean_score": 0.3563,
+          "observed_prevalence": 0.3333
+        },
+        "pooled_control": {
+          "recall": 0.8819,
+          "precision": 0.9407,
+          "f1": 0.9104,
+          "false_positive_rate": 0.0278,
+          "brier": 0.05143,
+          "confusion_matrix": [
+            [
+              560,
+              16
+            ],
+            [
+              34,
+              254
+            ]
+          ],
+          "mean_score": 0.3586,
+          "observed_prevalence": 0.3333
+        },
+        "sites": [
+          {
+            "windows": 898,
+            "positive_fraction": 0.07683741648106904,
+            "local_only": {
+              "recall": 0.5417,
+              "precision": 1.0,
+              "f1": 0.7027,
+              "false_positive_rate": 0.0,
+              "brier": 0.10432,
+              "confusion_matrix": [
+                [
+                  576,
+                  0
+                ],
+                [
+                  132,
+                  156
+                ]
+              ],
+              "mean_score": 0.2145,
+              "observed_prevalence": 0.3333
+            }
+          },
+          {
+            "windows": 601,
+            "positive_fraction": 0.3410981697171381,
+            "local_only": {
+              "recall": 0.8924,
+              "precision": 0.9345,
+              "f1": 0.913,
+              "false_positive_rate": 0.0312,
+              "brier": 0.05204,
+              "confusion_matrix": [
+                [
+                  558,
+                  18
+                ],
+                [
+                  31,
+                  257
+                ]
+              ],
+              "mean_score": 0.3676,
+              "observed_prevalence": 0.3333
+            }
+          },
+          {
+            "windows": 517,
+            "positive_fraction": 0.769825918762089,
+            "local_only": {
+              "recall": 0.9896,
+              "precision": 0.702,
+              "f1": 0.8213,
+              "false_positive_rate": 0.2101,
+              "brier": 0.11057,
+              "confusion_matrix": [
+                [
+                  455,
+                  121
+                ],
+                [
+                  3,
+                  285
+                ]
+              ],
+              "mean_score": 0.531,
+              "observed_prevalence": 0.3333
+            }
+          }
+        ],
+        "scope": "Simulated non-IID organizations in one process. No differential privacy or secure aggregation."
+      },
+      "limitations": "Logistic model, one process, same held-out synthetic days for all methods."
+    }
+  ]
+}
